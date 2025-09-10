@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>فرم همکاری ZzZstile</title>
+  <style>
+    body {
+      font-family: 'Vazir', sans-serif;
+      background-color: #121212;
+      color: #fff;
+      padding: 30px;
+    }
+    .form-box {
+      max-width: 400px;
+      margin: auto;
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #00ffcc;
+    }
+    h2 {
+      text-align: center;
+      color: #00ffcc;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+      background-color: #2a2a2a;
+      color: #fff;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background-color: #00ffcc;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #output {
+      margin-top: 20px;
+      background: #333;
+      padding: 15px;
+      border-radius: 5px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>فرم همکاری ZzZstile</h2>
+    <form id="collabForm">
+      <label>نام کامل:</label>
+      <input type="text" id="name" required>
+
+      <label>نوع همکاری:</label>
+      <select id="type">
+        <option>تبلیغ</option>
+        <option>اسپانسر</option>
+        <option>مسابقه</option>
+        <option>فروش محصول</option>
+      </select>
+
+      <label>لینک شبکه اجتماعی:</label>
+      <input type="url" id="link" required>
+
+      <label>توضیحات:</label>
+      <textarea id="desc" rows="4"></textarea>
+
+      <button type="submit">تولید متن همکاری و PDF</button>
+    </form>
+
+    <div id="output"></div>
+
+    <button id="sendWhatsapp">ارسال به واتساپ AMIR</button>
+    <button id="sendEmail">ارسال ایمیل به AMIR</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    let finalMessage = "";
+
+    document.getElementById("collabForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const type = document.getElementById("type").value;
+      const link = document.getElementById("link").value;
+      const desc = document.getElementById("desc").value;
+
+      finalMessage = `سلام، وقت بخیر 🌟\n\nمن ${name} هستم و علاقه‌مندم در زمینه "${type}" با برند شما همکاری داشته باشم.\n\nلینک شبکه اجتماعی من:\n${link}\n\nتوضیحات بیشتر:\n${desc}\n\nممنون می‌شم بررسی بفرمایید 🙏`;
+
+      document.getElementById("output").textContent = finalMessage;
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(12);
+      doc.text(finalMessage, 10, 10, { maxWidth: 180 });
+      doc.save("فرم-همکاری-ZzZstile.pdf");
+    });
+
+    document.getElementById("sendWhatsapp").addEventListener("click", function() {
+      if (!finalMessage) return alert("لطفاً ابتدا فرم را پر کنید.");
+      const encoded = encodeURIComponent(finalMessage);
+      const phone = "989923923398"; // شماره AMIR بدون صفر، با کد کشور
+      window.open(`https://wa.me/${phone}?text=${encoded}`, "_blank");
+    });
+
+    document.getElementById("sendEmail").addEventListener("click", function() {
+      if (!finalMessage) return alert("لطفاً ابتدا فرم را پر کنید.");
+      const subject = "درخواست همکاری با ZzZstile";
+      const body = encodeURIComponent(finalMessage);
+      const email = "amirali6281387@gmail.com";
+      window.open(`mailto:${email}?subject=${subject}&body=${body}`, "_blank");
+    });
+  </script>
+</body>
+</html>
